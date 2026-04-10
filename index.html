@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure Tide: Advanced Peptide Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --teal:       #1C4855;
+      --teal-mid:   #2a5f70;
+      --sky:        #6EB4CC;
+      --sky-light:  rgba(110,180,204,0.15);
+      --sky-dim:    rgba(110,180,204,0.08);
+      --sage:       #B5CAAE;
+      --beige:      #D2BFA0;
+      --green:      #526853;
+      --mineral:    #EFEFEF;
+      --white:      #ffffff;
+      --off-white:  #f7f7f5;
+      --border:     rgba(28,72,85,0.1);
+      --border-mid: rgba(28,72,85,0.18);
+      --text-body:  #3a4a50;
+      --text-muted: #7a9299;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--white);
+      color: var(--teal);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 56px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .logo-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .logo-tagline {
+      font-size: 0.55rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--sky);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .nav-cta {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--teal);
+      text-decoration: none;
+      padding: 11px 26px;
+      border-radius: 2px;
+      transition: background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--teal-mid);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 56px 88px;
+      position: relative;
+      overflow: hidden;
+      background: var(--teal);
+    }
+
+    /* Water-like layered background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, #2a7a96 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 70%, #163d4a 0%, transparent 50%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, #1a5266 0%, transparent 50%),
+        linear-gradient(180deg, #1a4f62 0%, #0f3040 100%);
+    }
+
+    /* Animated wave lines SVG overlay */
+    .hero-waves {
+      position: absolute;
+      inset: 0;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    /* Floating circle light */
+    .hero-orb {
+      position: absolute;
+      top: 18%;
+      right: 12%;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110,180,204,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-orb-2 {
+      position: absolute;
+      bottom: 25%;
+      left: 5%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,202,174,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--sky);
+      opacity: 0.6;
+    }
+
+    .hero-headline {
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      max-width: 780px;
+      margin-bottom: 32px;
+      text-transform: uppercase;
+    }
+
+    .hero-headline .tint {
+      color: var(--sky);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 480px;
+      line-height: 1.85;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--teal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #88c5d6;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: var(--white);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      right: 56px;
+      bottom: 88px;
+      writing-mode: vertical-rl;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      z-index: 2;
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--mineral);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      opacity: 0.65;
+    }
+
+    .trust-item svg {
+      opacity: 0.7;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-mid);
+    }
+
+    /* ── SECTION SHARED ── */
+    .section-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 28px;
+      height: 1.5px;
+      background: var(--sky);
+    }
+
+    /* ── PILLARS ── */
+    .pillars {
+      padding: 112px 56px;
+      background: var(--white);
+    }
+
+    .pillars-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+
+    .pillars-headline {
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .pillars-desc {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.85;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .pillar-card {
+      background: var(--white);
+      padding: 52px 44px;
+      transition: background 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      background: var(--off-white);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--sky-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .pillar-number {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .pillar-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--teal);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .pillar-body {
+      font-size: 0.85rem;
+      color: var(--text-body);
+      line-height: 1.85;
+    }
+
+    /* ── NATURE + SCIENCE ── */
+    .nature-science {
+      padding: 0 56px 112px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      background: var(--border);
+    }
+
+    .ns-panel {
+      padding: 72px 60px;
+      background: var(--white);
+    }
+
+    .ns-panel.teal {
+      background: var(--teal);
+    }
+
+    .ns-panel.teal .section-label { color: var(--sky); }
+    .ns-panel.teal .section-label::before { background: var(--sky); }
+
+    .ns-headline {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--teal);
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .ns-panel.teal .ns-headline {
+      color: var(--white);
+    }
+
+    .ns-body {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .ns-panel.teal .ns-body {
+      color: rgba(255,255,255,0.65);
+    }
+
+    .ns-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-mid);
+      padding-bottom: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ns-panel.teal .ns-link {
+      color: var(--sky);
+      border-color: rgba(110,180,204,0.3);
+    }
+
+    .ns-link:hover {
+      border-color: var(--teal);
+    }
+
+    .ns-panel.teal .ns-link:hover {
+      border-color: var(--sky);
+    }
+
+    /* ── AREAS SECTION ── */
+    .areas {
+      padding: 112px 56px;
+      background: var(--off-white);
+    }
+
+    .areas-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .areas-headline {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--teal);
+      text-transform: uppercase;
+      line-height: 1.1;
+      max-width: 480px;
+    }
+
+    .areas-all-link {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sky);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .areas-all-link:hover { color: var(--teal); }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+      background: var(--border);
+    }
+
+    .area-card {
+      background: var(--white);
+      padding: 48px 44px;
+      text-decoration: none;
+      display: block;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .area-card:hover {
+      border-left-color: var(--sky);
+      background: #fafafa;
+    }
+
+    .area-tag {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 14px;
+    }
+
+    .area-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .area-desc {
+      font-size: 0.84rem;
+      color: var(--text-body);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .area-arrow {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .area-card:hover .area-arrow { color: var(--sky); }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      background: var(--teal);
+      padding: 0;
+    }
+
+    .stat-item {
+      background: var(--teal);
+      padding: 64px 44px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-accent {
+      color: var(--sky);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      padding: 100px 56px;
+      background: var(--mineral);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .cta-banner-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-banner-label::before {
+      content: '';
+      width: 28px;
+      height: 1.5px;
+      background: var(--sky);
+    }
+
+    .cta-banner-headline {
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--teal);
+      text-transform: uppercase;
+      line-height: 1.1;
+      max-width: 580px;
+    }
+
+    .cta-banner-headline span {
+      color: var(--sky);
+    }
+
+    .cta-banner-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .cta-banner-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: right;
+      max-width: 220px;
+      line-height: 1.7;
+    }
+
+    .btn-teal {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-mid);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--teal);
+      padding: 56px 56px 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 28px;
+    }
+
+    .footer-logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .footer-logo-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .footer-logo-sub {
+      font-size: 0.52rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .footer-link {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover { color: var(--sky); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+
+      .hero { padding: 0 24px 72px; }
+      .hero-scroll { display: none; }
+
+      .trust-bar { padding: 18px 24px; gap: 24px; }
+      .trust-divider { display: none; }
+
+      .pillars { padding: 72px 24px; }
+      .pillars-intro { grid-template-columns: 1fr; gap: 24px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+
+      .nature-science {
+        padding: 0 24px 72px;
+        grid-template-columns: 1fr;
+      }
+      .ns-panel { padding: 48px 32px; }
+
+      .areas { padding: 72px 24px; }
+      .areas-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .areas-grid { grid-template-columns: 1fr; }
+
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 44px 32px; }
+
+      .cta-banner {
+        padding: 72px 24px;
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .cta-banner-right { align-items: flex-start; }
+      .cta-banner-sub { text-align: left; }
+
+      footer { padding: 48px 24px 32px; }
+      .footer-top { flex-direction: column; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { opacity: 0; animation: fadeUp 0.75s ease forwards; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.4s; }
+    .d4 { animation-delay: 0.55s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="https://puretide.ca" class="nav-logo">
+      <!-- Pure Tide logo mark SVG (official brand symbol) -->
+      <svg class="logo-mark" viewBox="0 0 559.81 430.1" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#1C4855" d="M551,279.01c-59.67,8.21-119.95-2.39-172.96-35.44l-77.85-48.54c-48.75-30.46-105.92-33.05-154.88-6.97C85.24,220.07,60.6,249.8.73,266.74l-.73-115.38C101.03,81.1,196.04,29.34,320.87,84.84c88.87,39.5,120.68,98.85,229.61,91.57l.52,102.59Z"/>
+        <path fill="#1C4855" d="M550.59,321.73v106.23c-188.76,20.37-264.01-113.51-453.82-34.09-31.18,12.99-60.81,21.51-96.15,30.56l.21-113.09,83.57-28.79c96.04-33.16,202.38-25.88,296.76,9.67,55.61,20.9,108.2,29.1,169.43,29.52Z"/>
+        <circle fill="#1C4855" cx="498.37" cy="61.45" r="61.45"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">Pure Tide</span>
+        <span class="logo-tagline">Advanced Peptide Wellness</span>
+      </div>
+    </a>
+    <a href="https://puretide.ca" class="nav-cta">Visit Puretide</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb-2"></div>
+
+    <!-- Subtle wave lines as background texture -->
+    <svg class="hero-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 200 Q180 160 360 200 Q540 240 720 200 Q900 160 1080 200 Q1260 240 1440 200" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M0 300 Q180 260 360 300 Q540 340 720 300 Q900 260 1080 300 Q1260 340 1440 300" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M0 400 Q180 360 360 400 Q540 440 720 400 Q900 360 1080 400 Q1260 440 1440 400" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M0 500 Q180 460 360 500 Q540 540 720 500 Q900 460 1080 500 Q1260 540 1440 500" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M0 600 Q180 560 360 600 Q540 640 720 600 Q900 560 1080 600 Q1260 640 1440 600" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M0 700 Q180 660 360 700 Q540 740 720 700 Q900 660 1080 700 Q1260 740 1440 700" stroke="white" stroke-width="1" fill="none"/>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow fade-up d1">Advanced Peptide Wellness</p>
+      <h1 class="hero-headline fade-up d2">
+        Where <span class="tint">nature</span><br />meets precision.
+      </h1>
+      <p class="hero-sub fade-up d3">
+        Inspired by the restorative rhythm of water. Grounded in modern scientific research. Wellness, refined.
+      </p>
+      <div class="hero-actions fade-up d4">
+        <a href="https://puretide.ca" class="btn-primary">Explore Puretide</a>
+        <a href="#learn" class="btn-outline">Learn the science</a>
+      </div>
+    </div>
+
+    <span class="hero-scroll">Scroll to explore</span>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#1C4855" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#1C4855" stroke-width="1.2" stroke-linecap="round"/></svg>
+      GMP Grade
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#1C4855" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#1C4855" stroke-width="1.2" stroke-linecap="round"/></svg>
+      98.8% Purity
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#1C4855" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#1C4855" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Canadian-Based
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#1C4855" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#1C4855" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Research-Informed
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#1C4855" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#1C4855" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Third-Party Tested
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <section class="pillars" id="learn">
+    <div class="pillars-intro">
+      <div>
+        <p class="section-label">Our foundation</p>
+        <h2 class="pillars-headline">Wellness without noise. Science without intimidation.</h2>
+      </div>
+      <p class="pillars-desc">
+        Pure Tide was built at the intersection of nature and precision. Every formulation begins with rigorous research and ends with something that feels intuitive, clean, and human. True health is achieved through balance. We believe that.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <p class="pillar-number">01 / Research-Informed</p>
+        <h3 class="pillar-title">Built on Peptide Science</h3>
+        <p class="pillar-body">Every product in the Pure Tide line is grounded in peer-reviewed research. Peptide science is one of the fastest-evolving fields in modern wellness. We translate that complexity into products that are approachable, clean, and honest.</p>
+      </div>
+      <div class="pillar-card">
+        <p class="pillar-number">02 / Precision Over Volume</p>
+        <h3 class="pillar-title">Crafted with Intention</h3>
+        <p class="pillar-body">The wellness industry sells quantity. Pure Tide sells specificity. Targeted compounds, studied mechanisms, traceable sources. Nothing is here by accident. Nothing is hidden in a formula you can't read.</p>
+      </div>
+      <div class="pillar-card">
+        <p class="pillar-number">03 / Nature's Rhythm</p>
+        <h3 class="pillar-title">Balance in Every Detail</h3>
+        <p class="pillar-body">Inspired by the restorative rhythm of water, Pure Tide brings a new sense of calm to advanced wellness. Science without complexity. Performance without compromise. This is what balance actually looks like.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATURE + SCIENCE PANELS -->
+  <div class="nature-science">
+    <div class="ns-panel">
+      <p class="section-label">Nature's intelligence</p>
+      <h2 class="ns-headline">The body already knows how to heal.</h2>
+      <p class="ns-body">
+        The human body runs on signals: biochemical messages that coordinate everything from tissue repair to metabolic function. Peptides are among the most studied of these signals: short amino acid chains that the body already produces and recognizes.
+      </p>
+      <p class="ns-body">
+        The science of peptide wellness is about supporting these existing systems, not overriding them. Working with biology, not against it.
+      </p>
+      <a href="https://puretide.ca" class="ns-link">Explore the science at Puretide →</a>
+    </div>
+
+    <div class="ns-panel teal">
+      <p class="section-label">Precision wellness</p>
+      <h2 class="ns-headline">A new category for those who pay attention.</h2>
+      <p class="ns-body">
+        For the people who research before they commit. Who want to understand the why, not just the what. Who read the studies, ask the questions, and refuse to settle for broad-stroke solutions.
+      </p>
+      <p class="ns-body">
+        Pure Tide is for that person. Precision formulations, traceable sourcing, full transparency. Wellness that respects your intelligence.
+      </p>
+      <a href="https://puretide.ca" class="ns-link">Discover Pure Tide →</a>
+    </div>
+  </div>
+
+  <!-- AREAS OF INTEREST -->
+  <section class="areas">
+    <div class="areas-header">
+      <div>
+        <p class="section-label">Areas of wellness</p>
+        <h2 class="areas-headline">What the science is exploring.</h2>
+      </div>
+      <a href="https://puretide.ca" class="areas-all-link">Browse all at Puretide →</a>
+    </div>
+
+    <div class="areas-grid">
+      <a href="https://puretide.ca" class="area-card">
+        <p class="area-tag">Area of interest</p>
+        <h3 class="area-name">Recovery &amp; Repair</h3>
+        <p class="area-desc">
+          How the body heals itself is one of the most researched frontiers in modern biology. Understanding the compounds involved, and how to support those pathways, is where the serious science lives. Pure Tide works in this space.
+        </p>
+        <span class="area-arrow">Explore at Puretide →</span>
+      </a>
+      <a href="https://puretide.ca" class="area-card">
+        <p class="area-tag">Area of interest</p>
+        <h3 class="area-name">Longevity &amp; Vitality</h3>
+        <p class="area-desc">
+          Aging biology has become one of the fastest-growing fields in wellness research. The mechanisms are complex. The conversation is accelerating. Pure Tide brings clarity to what matters and what the research actually says.
+        </p>
+        <span class="area-arrow">Explore at Puretide →</span>
+      </a>
+      <a href="https://puretide.ca" class="area-card">
+        <p class="area-tag">Area of interest</p>
+        <h3 class="area-name">Metabolic Health</h3>
+        <p class="area-desc">
+          Energy, body composition, endurance: the metabolic conversation goes deeper than macros. A growing body of research is reshaping how performance-focused individuals think about cellular-level optimization.
+        </p>
+        <span class="area-arrow">Explore at Puretide →</span>
+      </a>
+      <a href="https://puretide.ca" class="area-card">
+        <p class="area-tag">Area of interest</p>
+        <h3 class="area-name">Skin &amp; Cellular Health</h3>
+        <p class="area-desc">
+          From collagen synthesis to cellular renewal, the skin-wellness intersection is one of the most compelling in modern research. Pure Tide's formulations bring this science into a format that feels as refined as the results it supports.
+        </p>
+        <span class="area-arrow">Explore at Puretide →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-number">10<span class="stat-accent">+</span></div>
+      <div class="stat-label">Years of peptide research in the scientific literature</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">98<span class="stat-accent">%</span></div>
+      <div class="stat-label">Purity standard across all Pure Tide formulations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span class="stat-accent">CA</span></div>
+      <div class="stat-label">Canadian-based, precision-focused, transparently sourced</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Unnecessary fillers, additives, or hidden ingredients</div>
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div>
+      <p class="cta-banner-label">Wellness, refined</p>
+      <h2 class="cta-banner-headline">
+        The science is here. <span>So is the standard.</span>
+      </h2>
+    </div>
+    <div class="cta-banner-right">
+      <p class="cta-banner-sub">Explore the full Pure Tide collection: GMP grade, third-party tested, and built for people who take their wellness seriously.</p>
+      <a href="https://puretide.ca" class="btn-teal">Visit Puretide</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <a href="https://puretide.ca" class="footer-logo-mark">
+        <svg width="40" height="31" viewBox="0 0 559.81 430.1" xmlns="http://www.w3.org/2000/svg">
+          <path fill="white" d="M551,279.01c-59.67,8.21-119.95-2.39-172.96-35.44l-77.85-48.54c-48.75-30.46-105.92-33.05-154.88-6.97C85.24,220.07,60.6,249.8.73,266.74l-.73-115.38C101.03,81.1,196.04,29.34,320.87,84.84c88.87,39.5,120.68,98.85,229.61,91.57l.52,102.59Z"/>
+          <path fill="white" d="M550.59,321.73v106.23c-188.76,20.37-264.01-113.51-453.82-34.09-31.18,12.99-60.81,21.51-96.15,30.56l.21-113.09,83.57-28.79c96.04-33.16,202.38-25.88,296.76,9.67,55.61,20.9,108.2,29.1,169.43,29.52Z"/>
+          <circle fill="white" cx="498.37" cy="61.45" r="61.45"/>
+        </svg>
+        <div>
+          <div class="footer-logo-name">Pure Tide</div>
+          <div class="footer-logo-sub">Advanced Peptide Wellness</div>
+        </div>
+      </a>
+      <a href="https://puretide.ca" class="footer-link">puretide.ca →</a>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">
+        This page is for informational and educational purposes only. Products are intended for research use only. Content does not constitute medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before beginning any wellness or supplementation protocol. Pure Tide products are not evaluated by Health Canada or the FDA for the prevention or treatment of disease.
+      </p>
+      <p class="footer-copy">© 2026 Pure Tide</p>
+    </div>
+  </footer>
+
+</body>
+</html>
